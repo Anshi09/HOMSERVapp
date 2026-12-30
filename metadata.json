@@ -1,0 +1,6 @@
+{
+  "name": "HomeServe",
+  "description": "Local home-services marketplace connecting customers in India with verified service professionals for direct bookings, custom jobs, quotations, scheduling, chat, and payments.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
