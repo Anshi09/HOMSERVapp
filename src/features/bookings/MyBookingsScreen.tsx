@@ -78,7 +78,7 @@ export function MyBookingsScreen() {
           onAction={() => goTab('explore')}
         />
       ) : (
-        <div className="grid gap-3 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3">
           {filtered.map((booking) => (
             <article
               key={booking.id}
@@ -174,7 +174,7 @@ export function MyBookingsScreen() {
             No custom jobs posted yet. Describe a unique repair to compare quotes from nearby professionals.
           </p>
         ) : (
-          <div className="grid gap-3 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3">
             {jobs.map((job) => {
               const qCount = quotations.filter((q) => q.jobId === job.id).length;
               return (

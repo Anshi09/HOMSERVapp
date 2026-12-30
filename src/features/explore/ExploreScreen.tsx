@@ -59,35 +59,34 @@ export function ExploreScreen() {
 
   return (
     <div className="space-y-5 pb-8 animate-fade-in">
-      <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+      <div className="flex flex-col gap-3">
         <div>
-          <h1 className="text-2xl font-extrabold tracking-tight text-[#0F172A]">
+          <h1 className="text-xl font-extrabold tracking-tight text-[#0F172A]">
             Explore services & pros
           </h1>
           <p className="text-xs text-slate-500">
-            Showing verified professionals in {selectedArea}, {cityInfo.name} ({allCityApprovedCount}{' '}
-            active)
+            Verified professionals in {selectedArea}, {cityInfo.name} ({allCityApprovedCount} active)
           </p>
         </div>
 
         <button
           type="button"
           onClick={() => navigate({ view: 'post-job' })}
-          className="inline-flex min-h-[40px] items-center justify-center rounded-xl border border-blue-200 bg-blue-50 px-4 text-xs font-semibold text-[#2563EB] hover:bg-blue-100"
+          className="inline-flex min-h-[40px] w-full items-center justify-center rounded-xl border border-blue-200 bg-blue-50 px-4 text-xs font-semibold text-[#2563EB] hover:bg-blue-100"
         >
           Need a custom quote? Post a Job
         </button>
       </div>
 
       {/* Search + Mode Switch */}
-      <div className="grid gap-3 md:grid-cols-12">
-        <div className="relative md:col-span-7">
+      <div className="space-y-2.5">
+        <div className="relative">
           <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
           <input
             type="search"
             value={exploreQuery}
             onChange={(e) => setExploreFilter(exploreCategory, e.target.value)}
-            placeholder="Search AC service, electrician, leak repair, cleaning..."
+            placeholder="Search AC service, electrician, leak repair..."
             aria-label="Search services or professionals"
             className="h-11 w-full rounded-xl border border-slate-200 bg-white pr-9 pl-10 text-sm text-[#0F172A] focus:border-[#2563EB] focus:outline-none"
           />
@@ -103,7 +102,7 @@ export function ExploreScreen() {
           )}
         </div>
 
-        <div className="flex items-center gap-2 md:col-span-5">
+        <div className="flex items-center gap-2">
           <div className="grid flex-1 grid-cols-2 rounded-xl bg-slate-100 p-1">
             <button
               type="button"
@@ -224,7 +223,7 @@ export function ExploreScreen() {
             onAction={resetFilters}
           />
         ) : (
-          <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3">
             {matchedServices.map((srv) => {
               const cat = SERVICE_CATEGORIES.find((c) => c.id === srv.categoryId);
               return (
@@ -288,7 +287,7 @@ export function ExploreScreen() {
           onAction={resetFilters}
         />
       ) : (
-        <div className="grid gap-3 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3">
           {matchedPros.map((pro) => (
             <article
               key={pro.id}

@@ -95,7 +95,7 @@ export function CheckoutScreen({ bookingId }: { bookingId: string }) {
         <p className="mt-1 font-mono text-xs text-slate-500">
           Ref: {paidRef} · Razorpay Test Mode
         </p>
-        <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:justify-center">
+        <div className="mt-6 flex flex-col gap-2.5">
           <button
             type="button"
             onClick={() => navigate({ view: 'booking-detail', bookingId: booking.id })}
@@ -123,8 +123,8 @@ export function CheckoutScreen({ bookingId }: { bookingId: string }) {
         onBack={goBack}
       />
 
-      <div className="grid gap-6 lg:grid-cols-12">
-        <div className="space-y-5 lg:col-span-7">
+      <div className="space-y-4">
+        <div className="space-y-4">
           <section className="rounded-2xl border border-amber-200 bg-amber-50/70 px-4 py-3 text-xs text-amber-900">
             <span className="font-bold">Test mode adapter active:</span> No real money is charged.
             HomeServe never stores card numbers or UPI PINs on your device. Live payments must be verified via signed backend webhooks.
@@ -195,7 +195,7 @@ export function CheckoutScreen({ bookingId }: { bookingId: string }) {
           </section>
         </div>
 
-        <aside className="lg:col-span-5">
+        <aside>
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <h2 className="text-base font-bold text-[#0F172A]">Booking summary</h2>
             <div className="mt-2 border-b border-slate-100 pb-3 text-xs text-slate-600">

@@ -35,7 +35,7 @@ export function ChatScreen({ bookingId }: { bookingId: string }) {
       />
 
       <div className="mt-4 flex flex-1 flex-col rounded-2xl border border-slate-200 bg-white">
-        <div className="flex-1 space-y-3 overflow-y-auto p-4 sm:p-5">
+        <div className="flex-1 space-y-3 overflow-y-auto p-4">
           {thread.length === 0 ? (
             <EmptyState
               icon={<MessageSquare className="h-5 w-5" />}

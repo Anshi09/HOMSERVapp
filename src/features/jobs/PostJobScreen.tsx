@@ -72,7 +72,7 @@ export function PostJobScreen() {
 
       <form
         onSubmit={handleSubmit}
-        className="mx-auto max-w-2xl space-y-5 rounded-3xl border border-slate-200 bg-white p-5 sm:p-7"
+        className="space-y-4 rounded-3xl border border-slate-200 bg-white p-5"
       >
         <div>
           <label htmlFor="job-cat" className="block text-xs font-bold text-[#0F172A]">
@@ -154,7 +154,7 @@ export function PostJobScreen() {
           )}
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4">
           <div>
             <label htmlFor="job-budget" className="block text-xs font-bold text-[#0F172A]">
               Estimated budget in ₹ (optional)

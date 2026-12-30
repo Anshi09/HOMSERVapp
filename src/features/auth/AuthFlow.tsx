@@ -166,40 +166,73 @@ export function AuthFlow() {
 
   if (authStep === 'welcome') {
     return (
-      <div className="min-h-screen bg-[#F8FAFC]">
-        <header className="mx-auto flex max-w-6xl items-center justify-between px-5 py-5 lg:px-8">
+      <div className="flex min-h-screen flex-col bg-[#F8FAFC]">
+        <header className="flex items-center justify-between px-5 pt-5 pb-3">
           <HomeServeLogo size="md" />
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => {
-                setError(null);
-                setAuthStep('login');
-              }}
-              className="min-h-[40px] rounded-xl px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100 whitespace-nowrap"
-            >
-              Sign in
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => {
+              setError(null);
+              setAuthStep('login');
+            }}
+            className="min-h-[38px] rounded-xl px-3.5 py-1.5 text-sm font-semibold text-slate-700 hover:bg-slate-100 whitespace-nowrap"
+          >
+            Sign in
+          </button>
         </header>
 
-        <main className="mx-auto grid max-w-6xl items-stretch gap-8 px-5 pt-2 pb-12 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:pt-8">
-          <div className="flex flex-col justify-center lg:col-span-6">
-            <p className="text-xs font-semibold text-[#0F766E]">
-              Serving Bengaluru, Mumbai, Pune, Hyderabad, Delhi NCR & Chennai
-            </p>
-            <h1 className="mt-3 text-3xl font-extrabold leading-tight tracking-tight text-[#0F172A] text-balance sm:text-4xl lg:text-5xl">
-              Verified home professionals, ready when you are
-            </h1>
-            <p className="mt-4 max-w-lg text-[15px] leading-relaxed text-[#475569]">
-              Compare transparent prices, book trusted local experts directly, or post a custom job to receive competitive quotations right in the app.
-            </p>
+        <main className="flex flex-1 flex-col justify-between gap-6 px-5 pt-2 pb-8">
+          <div className="relative h-60 overflow-hidden rounded-3xl bg-slate-200 shadow-sm">
+            <img
+              src={HERO_IMAGE}
+              alt="HomeServe technician servicing a split air conditioner inside a sunlit living room"
+              referrerPolicy="no-referrer"
+              className="h-full w-full object-cover object-center"
+            />
+            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/80 via-slate-950/35 to-transparent p-4 text-white">
+              <p className="text-sm font-bold">10 home service categories</p>
+              <p className="mt-0.5 text-[11px] text-slate-200">
+                Electricians · Plumbers · Deep Cleaning · AC Repair & more
+              </p>
+            </div>
+          </div>
 
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="space-y-5">
+            <div>
+              <p className="text-xs font-semibold text-[#0F766E]">
+                Serving 6 major Indian cities
+              </p>
+              <h1 className="mt-2 text-[28px] font-extrabold leading-[1.15] tracking-tight text-[#0F172A] text-balance">
+                Verified home professionals, ready when you are
+              </h1>
+              <p className="mt-2.5 text-sm leading-relaxed text-[#475569]">
+                Compare upfront prices, book trusted local experts directly, or post a custom job to receive quotations.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-3 gap-3 border-y border-slate-200 py-4">
+              <div>
+                <BadgeCheck className="h-4 w-4 text-[#0F766E]" />
+                <p className="mt-1.5 text-xs font-bold text-[#0F172A]">KYC Verified</p>
+                <p className="text-[11px] text-slate-500">Approved only</p>
+              </div>
+              <div>
+                <ShieldCheck className="h-4 w-4 text-[#2563EB]" />
+                <p className="mt-1.5 text-xs font-bold text-[#0F172A]">Arrival OTP</p>
+                <p className="text-[11px] text-slate-500">Safe check-in</p>
+              </div>
+              <div>
+                <Clock className="h-4 w-4 text-[#0F766E]" />
+                <p className="mt-1.5 text-xs font-bold text-[#0F172A]">Upfront Fees</p>
+                <p className="text-[11px] text-slate-500">No surprises</p>
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-2.5">
               <button
                 type="button"
                 onClick={signInDemoCustomer}
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl bg-[#2563EB] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#1D4ED8] active:scale-[0.98]"
+                className="inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-2xl bg-[#2563EB] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#1D4ED8] active:scale-[0.98]"
               >
                 Explore HomeServe
                 <ArrowRight className="h-4 w-4" />
@@ -210,45 +243,10 @@ export function AuthFlow() {
                   setError(null);
                   setAuthStep('register');
                 }}
-                className="inline-flex min-h-[48px] items-center justify-center rounded-2xl border border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-[#0F172A] transition-colors hover:bg-slate-50"
+                className="inline-flex min-h-[48px] w-full items-center justify-center rounded-2xl border border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-[#0F172A] transition-colors hover:bg-slate-50"
               >
                 Create account
               </button>
-            </div>
-
-            <div className="mt-8 grid grid-cols-3 gap-4 border-t border-slate-200 pt-6">
-              <div>
-                <BadgeCheck className="h-5 w-5 text-[#0F766E]" />
-                <p className="mt-2 text-sm font-bold text-[#0F172A]">KYC Verified</p>
-                <p className="mt-0.5 text-xs text-slate-500">Approved pros only</p>
-              </div>
-              <div>
-                <ShieldCheck className="h-5 w-5 text-[#2563EB]" />
-                <p className="mt-2 text-sm font-bold text-[#0F172A]">Arrival OTP</p>
-                <p className="mt-0.5 text-xs text-slate-500">Safe doorstep check</p>
-              </div>
-              <div>
-                <Clock className="h-5 w-5 text-[#0F766E]" />
-                <p className="mt-2 text-sm font-bold text-[#0F172A]">Upfront Pricing</p>
-                <p className="mt-0.5 text-xs text-slate-500">No surprise fees</p>
-              </div>
-            </div>
-          </div>
-
-          <div className="lg:col-span-6">
-            <div className="relative h-64 overflow-hidden rounded-3xl bg-slate-200 shadow-sm sm:h-80 lg:h-full lg:min-h-[460px]">
-              <img
-                src={HERO_IMAGE}
-                alt="HomeServe technician servicing a split air conditioner inside a sunlit living room"
-                referrerPolicy="no-referrer"
-                className="h-full w-full object-cover object-center"
-              />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/80 via-slate-950/35 to-transparent p-5 text-white">
-                <p className="text-sm font-bold">10 home service categories</p>
-                <p className="mt-0.5 text-xs text-slate-200">
-                  Electricians · Plumbers · Deep Cleaning · AC Repair · Carpentry & more
-                </p>
-              </div>
             </div>
           </div>
         </main>
@@ -257,8 +255,8 @@ export function AuthFlow() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-[#F8FAFC] px-4 py-8">
-      <div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 animate-fade-in">
+    <div className="flex min-h-screen flex-col bg-[#F8FAFC] px-4 py-6">
+      <div className="flex flex-1 flex-col rounded-3xl border border-slate-200 bg-white p-5 shadow-sm animate-fade-in">
         <div className="flex items-center justify-between">
           <button
             type="button"

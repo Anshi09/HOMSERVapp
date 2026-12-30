@@ -79,7 +79,7 @@ export function JobDetailScreen({ jobId }: { jobId: string }) {
           </p>
         </div>
 
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3">
           {jobQuotes.map((quote) => {
             const pro = professionals.find((p) => p.id === quote.professionalId);
             if (!pro) return null;

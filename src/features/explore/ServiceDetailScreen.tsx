@@ -43,10 +43,10 @@ export function ServiceDetailScreen({ serviceId }: { serviceId: string }) {
         onBack={goBack}
       />
 
-      <div className="grid gap-6 lg:grid-cols-12">
-        <div className="space-y-5 lg:col-span-7">
+      <div className="space-y-5">
+        <div className="space-y-4">
           {service.imageUrl && (
-            <div className="h-56 overflow-hidden rounded-3xl bg-slate-100 sm:h-64">
+            <div className="h-52 overflow-hidden rounded-3xl bg-slate-100">
               <img
                 src={service.imageUrl}
                 alt={service.title}
@@ -88,7 +88,7 @@ export function ServiceDetailScreen({ serviceId }: { serviceId: string }) {
             </div>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3">
             <div className="rounded-2xl border border-slate-200 bg-white p-5">
               <h3 className="text-sm font-bold text-[#0F172A]">What’s included</h3>
               <ul className="mt-3 space-y-2">
@@ -114,7 +114,7 @@ export function ServiceDetailScreen({ serviceId }: { serviceId: string }) {
           </div>
         </div>
 
-        <div className="space-y-4 lg:col-span-5">
+        <div className="space-y-4">
           <div className="rounded-2xl border border-slate-200 bg-white p-5">
             <h3 className="text-base font-bold text-[#0F172A]">
               Choose a verified professional

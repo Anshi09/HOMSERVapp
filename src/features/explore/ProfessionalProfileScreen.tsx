@@ -37,11 +37,11 @@ export function ProfessionalProfileScreen({
         onBack={goBack}
       />
 
-      <div className="grid gap-6 lg:grid-cols-12">
-        <div className="space-y-5 lg:col-span-7">
+      <div className="space-y-5">
+        <div className="space-y-4">
           {/* Identity Card */}
-          <div className="rounded-3xl border border-slate-200 bg-white p-5 sm:p-6">
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+          <div className="rounded-3xl border border-slate-200 bg-white p-5">
+            <div className="flex flex-col gap-3.5">
               <ProAvatar
                 name={pro.fullName}
                 initials={pro.initials}
@@ -70,7 +70,7 @@ export function ProfessionalProfileScreen({
               {pro.bio}
             </p>
 
-            <div className="mt-4 grid gap-3 border-t border-slate-100 pt-4 sm:grid-cols-3">
+            <div className="mt-4 grid grid-cols-1 gap-3 border-t border-slate-100 pt-4">
               <div className="flex items-start gap-2">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#0F766E]" />
                 <div>
@@ -142,7 +142,7 @@ export function ProfessionalProfileScreen({
         </div>
 
         {/* Right Column: Slots + CTA + Reviews */}
-        <div className="space-y-5 lg:col-span-5">
+        <div className="space-y-4">
           <div className="rounded-2xl border border-slate-200 bg-white p-5">
             <p className="text-xs text-slate-500">Standard inspection / visit from</p>
             <p className="mt-0.5 text-2xl font-extrabold text-[#0F172A] tabular-nums">

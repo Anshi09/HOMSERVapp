@@ -172,7 +172,7 @@ export function SubpageHeader({
   rightSlot?: ReactNode;
 }) {
   return (
-    <div className="sticky top-0 lg:top-16 z-20 flex items-center justify-between gap-3 border-b border-slate-200/80 bg-[#F8FAFC]/95 px-4 py-2.5 backdrop-blur-md lg:px-0 lg:py-4">
+    <div className="sticky top-0 z-20 -mx-4 flex items-center justify-between gap-3 border-b border-slate-200/80 bg-[#F8FAFC]/95 px-4 py-2.5 backdrop-blur-md">
       <div className="flex min-w-0 items-center gap-2.5">
         <button
           type="button"
@@ -183,7 +183,7 @@ export function SubpageHeader({
           <ArrowLeft className="h-4 w-4" />
         </button>
         <div className="min-w-0">
-          <h1 className="truncate text-base font-bold text-[#0F172A] lg:text-lg">{title}</h1>
+          <h1 className="truncate text-base font-bold text-[#0F172A]">{title}</h1>
           {subtitle && <p className="truncate text-xs text-slate-500">{subtitle}</p>}
         </div>
       </div>

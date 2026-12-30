@@ -44,10 +44,10 @@ export function ComplaintsScreen({ initialBookingId }: { initialBookingId?: stri
         onBack={goBack}
       />
 
-      <div className="grid gap-6 lg:grid-cols-12">
+      <div className="space-y-5">
         <form
           onSubmit={handleSubmit}
-          className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 lg:col-span-6"
+          className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5"
         >
           <h2 className="text-base font-bold text-[#0F172A]">Raise a new complaint</h2>
 
@@ -125,7 +125,7 @@ export function ComplaintsScreen({ initialBookingId }: { initialBookingId?: stri
           </button>
         </form>
 
-        <section className="space-y-3 lg:col-span-6">
+        <section className="space-y-3">
           <h2 className="text-base font-bold text-[#0F172A]">Your support tickets</h2>
           {complaints.length === 0 ? (
             <EmptyState

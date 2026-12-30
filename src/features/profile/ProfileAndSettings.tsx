@@ -98,8 +98,8 @@ export function ProfileScreen() {
 
   return (
     <div className="space-y-6 pb-8 animate-fade-in">
-      <section className="rounded-3xl border border-slate-200 bg-white p-5 sm:p-6">
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+      <section className="rounded-3xl border border-slate-200 bg-white p-5">
+        <div className="flex flex-col gap-3.5">
           <div className="flex items-center gap-4">
             <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-[#2563EB] text-xl font-extrabold text-white">
               {customer.fullName
@@ -130,7 +130,7 @@ export function ProfileScreen() {
         </div>
 
         {editing && (
-          <form onSubmit={handleSave} className="mt-5 grid gap-3 border-t border-slate-100 pt-4 sm:grid-cols-2">
+          <form onSubmit={handleSave} className="mt-4 grid grid-cols-1 gap-3 border-t border-slate-100 pt-4">
             <div>
               <label htmlFor="pf-name" className="block text-xs font-semibold text-slate-700">
                 Full name
@@ -155,10 +155,10 @@ export function ProfileScreen() {
                 className="mt-1 h-10 w-full rounded-xl border border-slate-300 px-3 text-sm"
               />
             </div>
-            {error && <p className="text-xs text-rose-700 sm:col-span-2">{error}</p>}
+            {error && <p className="text-xs text-rose-700">{error}</p>}
             <button
               type="submit"
-              className="min-h-[42px] rounded-xl bg-[#2563EB] px-4 text-xs font-semibold text-white sm:col-span-2 sm:w-fit"
+              className="min-h-[42px] w-full rounded-xl bg-[#2563EB] px-4 text-xs font-semibold text-white"
             >
               Save changes
             </button>

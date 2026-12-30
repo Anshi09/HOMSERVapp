@@ -68,8 +68,8 @@ export function BookingDetailScreen({ bookingId }: { bookingId: string }) {
         onBack={goBack}
       />
 
-      <div className="grid gap-6 lg:grid-cols-12">
-        <div className="space-y-5 lg:col-span-7">
+      <div className="space-y-4">
+        <div className="space-y-4">
           {/* Core Summary */}
           <section className="rounded-2xl border border-slate-200 bg-white p-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -172,7 +172,7 @@ export function BookingDetailScreen({ bookingId }: { bookingId: string }) {
         </div>
 
         {/* Actions & Billing */}
-        <aside className="space-y-4 lg:col-span-5">
+        <aside className="space-y-4">
           <div className="rounded-2xl border border-slate-200 bg-white p-5">
             <h3 className="text-sm font-bold text-[#0F172A]">Payment summary</h3>
             <dl className="mt-3 space-y-2 text-xs tabular-nums">

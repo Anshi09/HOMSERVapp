@@ -173,8 +173,8 @@ export function DirectBookingScreen({
         onBack={goBack}
       />
 
-      <div className="grid gap-6 lg:grid-cols-12">
-        <div className="space-y-5 lg:col-span-7">
+      <div className="space-y-4">
+        <div className="space-y-4">
           {/* Step 1: Service */}
           <section className="rounded-2xl border border-slate-200 bg-white p-5">
             <label htmlFor="bk-service" className="text-sm font-bold text-[#0F172A]">
@@ -382,7 +382,7 @@ export function DirectBookingScreen({
 
             <div>
               <p className="mb-2 text-xs font-semibold text-slate-700">Available time slots</p>
-              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+              <div className="grid grid-cols-2 gap-2">
                 {selectedPro.availabilitySlots.map((slot) => {
                   const busy = hasSlotConflict(bookings, selectedPro.id, scheduledDate, slot);
                   const active = timeSlot === slot && !busy;
@@ -484,8 +484,8 @@ export function DirectBookingScreen({
         </div>
 
         {/* Sticky Price Summary */}
-        <aside className="lg:col-span-5">
-          <div className="sticky top-20 space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <aside>
+          <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <h2 className="text-base font-bold text-[#0F172A]">Price breakdown</h2>
             <div className="space-y-2 border-b border-slate-100 pb-3 text-xs text-slate-600">
               <p className="font-semibold text-[#0F172A]">{service.title}</p>
